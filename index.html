@@ -514,7 +514,9 @@
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
       signOut,
-      onAuthStateChanged
+      onAuthStateChanged,
+      setPersistence,
+      browserLocalPersistence
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
@@ -536,115 +538,177 @@
     };
     const rawConfig = typeof __firebase_config !== "undefined" ? __firebase_config : defaultFirebaseConfig;
 
-    let auth = null;
-    let db = null;
-    let currentUser = null;
-    let unsubscribeDoc = null;
+    let auth = null, db = null, currentUser = null, unsubscribeDoc = null, authInitialized = false;
+    const authWaiters = [];
+
+    function notifyAuthWaiters(user) {
+      authWaiters.splice(0).forEach((fn) => { try { fn(user); } catch (_) {} });
+    }
+
+    function waitForAuthUser(timeoutMs = 3500) {
+      if (!auth) return Promise.resolve(null);
+      if (auth.currentUser && !auth.currentUser.isAnonymous) return Promise.resolve(auth.currentUser);
+      if (authInitialized && currentUser && !currentUser.isAnonymous) return Promise.resolve(currentUser);
+      return new Promise((resolve) => {
+        let done = false;
+        const finish = (u) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(u && !u.isAnonymous ? u : null);
+        };
+        const timer = setTimeout(() => {
+          const u = (auth.currentUser && !auth.currentUser.isAnonymous) ? auth.currentUser : (currentUser && !currentUser.isAnonymous ? currentUser : null);
+          finish(u);
+        }, timeoutMs);
+        authWaiters.push((u) => { if (u && !u.isAnonymous) finish(u); });
+      });
+    }
+
+    async function resolveSyncUser() {
+      if (auth && auth.currentUser && !auth.currentUser.isAnonymous) {
+        currentUser = auth.currentUser;
+        window.CloudSync.user = currentUser;
+        return currentUser;
+      }
+      const waited = await waitForAuthUser(3500);
+      if (waited) {
+        currentUser = waited;
+        window.CloudSync.user = currentUser;
+        return currentUser;
+      }
+      const email = (document.getElementById("authEmailInput")?.value || "").trim() || (window.state?.account?.email || "");
+      const password = document.getElementById("authPasswordInput")?.value || "";
+      if (auth && email && password.length >= 6) {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        currentUser = cred.user;
+        window.CloudSync.user = currentUser;
+        return currentUser;
+      }
+      return null;
+    }
 
     window.CloudSync = {
       isAvailable: false,
       user: null,
       lastError: "",
       async login(email, password) {
-        if (!this.isAvailable || !auth) {
-          return window.FallbackAccount.login(email, password);
-        }
+        if (!this.isAvailable || !auth) return window.FallbackAccount.login(email, password);
         const cred = await signInWithEmailAndPassword(auth, email, password);
+        currentUser = cred.user;
+        this.user = cred.user;
+        this.lastError = "";
+        window.updateSyncUI();
         return cred.user;
       },
       async register(email, password) {
-        if (!this.isAvailable || !auth) {
-          return window.FallbackAccount.register(email, password);
-        }
+        if (!this.isAvailable || !auth) return window.FallbackAccount.register(email, password);
         const cred = await createUserWithEmailAndPassword(auth, email, password);
+        currentUser = cred.user;
+        this.user = cred.user;
+        this.lastError = "";
         await this.saveNow(true);
         return cred.user;
       },
       async logout() {
-        if (!this.isAvailable || !auth) {
-          return window.FallbackAccount.logout();
-        }
+        if (unsubscribeDoc) { unsubscribeDoc(); unsubscribeDoc = null; }
+        if (!this.isAvailable || !auth) return window.FallbackAccount.logout();
         await signOut(auth);
+        currentUser = null;
+        this.user = null;
+        window.updateSyncUI();
+      },
+      async syncNow(notify = true) {
+        if (!this.isAvailable || !db) {
+          window.showToast?.("ログイン状態を確認してください", "info");
+          return false;
+        }
+        try {
+          const activeUser = await resolveSyncUser();
+          if (!activeUser || activeUser.isAnonymous) {
+            window.showToast?.("ログイン状態を確認してください", "info");
+            return false;
+          }
+          const ref = doc(db, "artifacts", appId, "users", activeUser.uid, "appState", "main");
+          const snap = await getDoc(ref);
+          const localPayload = window.getSerializableState();
+          if (snap.exists()) {
+            const remoteData = snap.data() || {};
+            if ((Date.parse(remoteData.updatedAt || 0) || 0) > (Date.parse(localPayload.updatedAt || 0) || 0)) {
+              window.applyRemoteState(remoteData);
+              this.lastError = "";
+              if (notify) window.showToast?.("クラウドの最新データを同期しました", "success");
+              return true;
+            }
+          }
+          await setDoc(ref, { ...localPayload, updatedAt: new Date().toISOString() }, { merge: true });
+          subscribeUserState(activeUser);
+          this.lastError = "";
+          if (notify) window.showToast?.("クラウドへ同期しました", "success");
+          return true;
+        } catch (err) {
+          this.lastError = err?.message || "同期エラー";
+          window.showToast?.(`同期エラー: ${this.lastError}`, "error");
+          return false;
+        }
       },
       async saveNow(notify = false) {
-        if (!this.isAvailable || !db || !currentUser || currentUser.isAnonymous) return false;
+        if (!this.isAvailable || !db) return false;
+        const activeUser = await resolveSyncUser();
+        if (!activeUser || activeUser.isAnonymous) return false;
         try {
-          const ref = doc(db, "artifacts", appId, "users", currentUser.uid, "appState", "main");
-          const payload = window.getSerializableState();
-          await setDoc(ref, {
-            ...payload,
-            updatedAt: new Date().toISOString()
-          }, { merge: true });
+          const ref = doc(db, "artifacts", appId, "users", activeUser.uid, "appState", "main");
+          await setDoc(ref, { ...window.getSerializableState(), updatedAt: new Date().toISOString() }, { merge: true });
           this.lastError = "";
-          if (notify && typeof window.showToast === "function") {
-            window.showToast("クラウドへ保存しました", "success");
-          }
+          if (notify) window.showToast?.("クラウドへ保存しました", "success");
           return true;
         } catch (err) {
           this.lastError = err?.message || "保存エラー";
-          console.error("Firestore save error:", err);
-          if (typeof window.showToast === "function") {
-            window.showToast(`同期保存エラー: ${this.lastError}`, "error");
-          }
+          window.showToast?.(`同期保存エラー: ${this.lastError}`, "error");
           return false;
         }
       }
     };
 
     function subscribeUserState(user) {
-      if (unsubscribeDoc) {
-        unsubscribeDoc();
-        unsubscribeDoc = null;
-      }
+      if (unsubscribeDoc) { unsubscribeDoc(); unsubscribeDoc = null; }
       if (!user || !db || user.isAnonymous) return;
       const ref = doc(db, "artifacts", appId, "users", user.uid, "appState", "main");
-      unsubscribeDoc = onSnapshot(
-        ref,
-        (snap) => {
-          if (snap.exists()) {
-            window.applyRemoteState(snap.data());
-          }
-        },
-        (err) => {
-          window.CloudSync.lastError = err?.message || "受信エラー";
-          console.error("Firestore sync error:", err);
-          if (typeof window.showToast === "function") {
-            window.showToast(`同期受信エラー: ${window.CloudSync.lastError}`, "error");
-          }
-        }
-      );
+      unsubscribeDoc = onSnapshot(ref, (snap) => {
+        if (snap.exists()) window.applyRemoteState(snap.data());
+      }, (err) => {
+        window.CloudSync.lastError = err?.message || "受信エラー";
+        window.showToast?.(`同期受信エラー: ${window.CloudSync.lastError}`, "error");
+      });
     }
 
     (async () => {
       try {
         if (rawConfig) {
           const firebaseConfig = typeof rawConfig === "string" ? JSON.parse(rawConfig) : rawConfig;
-          if (firebaseConfig && firebaseConfig.apiKey) {
+          if (firebaseConfig?.apiKey) {
             const app = initializeApp(firebaseConfig);
             auth = getAuth(app);
             db = getFirestore(app);
             window.CloudSync.isAvailable = true;
+            try { await setPersistence(auth, browserLocalPersistence); } catch (_) {}
 
             onAuthStateChanged(auth, async (user) => {
+              authInitialized = true;
               currentUser = user;
               window.CloudSync.user = user;
               window.updateSyncUI();
+              notifyAuthWaiters(user);
               if (user && !user.isAnonymous) {
                 try {
                   const ref = doc(db, "artifacts", appId, "users", user.uid, "appState", "main");
                   const snap = await getDoc(ref);
-                  if (snap.exists()) {
-                    window.applyRemoteState(snap.data());
-                  } else {
-                    await window.CloudSync.saveNow(false);
-                  }
+                  if (snap.exists()) window.applyRemoteState(snap.data());
+                  else await window.CloudSync.saveNow(false);
                   subscribeUserState(user);
                 } catch (err) {
                   window.CloudSync.lastError = err?.message || "読み込みエラー";
-                  console.error("Firestore initial fetch error:", err);
-                  if (typeof window.showToast === "function") {
-                    window.showToast(`同期読込エラー: ${window.CloudSync.lastError}`, "error");
-                  }
+                  window.showToast?.(`同期読込エラー: ${window.CloudSync.lastError}`, "error");
                 }
               }
             });
@@ -657,9 +721,9 @@
           }
         }
       } catch (e) {
-        console.warn("Cloud sync initialization skipped:", e);
         window.CloudSync.isAvailable = false;
       }
+      authInitialized = true;
       window.updateSyncUI();
     })();
   </script>
