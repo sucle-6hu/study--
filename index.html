@@ -105,25 +105,19 @@
       <div class="flex items-center gap-2.5">
         <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/80 border border-amber-300/80 dark:border-amber-800/80 flex items-center justify-center shadow-sm shrink-0 overflow-hidden" aria-hidden="true">
           <svg viewBox="0 0 64 64" class="w-9 h-9">
-            <!-- 耳 -->
             <circle cx="13" cy="31" r="6" fill="#475569" />
             <circle cx="13" cy="31" r="3" fill="#94a3b8" />
             <circle cx="51" cy="31" r="6" fill="#475569" />
             <circle cx="51" cy="31" r="3" fill="#94a3b8" />
-            <!-- 頭頂部（アホ毛＆輪郭） -->
             <path d="M32 10 C35 5, 41 6, 39 11" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
             <path d="M16 26 C16 14, 24 10, 32 10 C40 10, 48 14, 48 26 C51 34, 49 48, 32 50 C15 48, 13 34, 16 26 Z" fill="#334155" />
-            <!-- 顔マスク -->
             <path d="M21 26 C21 22, 27 22, 32 25 C37 22, 43 22, 43 26 C45 33, 42 44, 32 45 C22 44, 19 33, 21 26 Z" fill="#cbd5e1" />
-            <!-- シュールな真顔・虚無目 -->
             <circle cx="26.5" cy="29.5" r="2.1" fill="#0f172a" />
             <circle cx="27.2" cy="28.8" r="0.6" fill="#ffffff" />
             <circle cx="37.5" cy="29.5" r="2.1" fill="#0f172a" />
             <circle cx="38.2" cy="28.8" r="0.6" fill="#ffffff" />
-            <!-- 鼻 -->
             <ellipse cx="29" cy="35.5" rx="1.8" ry="1.3" fill="#475569" />
             <ellipse cx="35" cy="35.5" rx="1.8" ry="1.3" fill="#475569" />
-            <!-- 口 -->
             <line x1="25" y1="41" x2="39" y2="41" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
           </svg>
         </div>
@@ -266,7 +260,6 @@
 
     <!-- 2. レポートページ -->
     <section id="tab-report" class="tab-panel hidden space-y-6">
-      <!-- 学習時間の推移（最上部・棒グラフの上に何時間何分を表示） -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -280,18 +273,11 @@
           </div>
         </div>
 
-        <div id="trendChartContainer" class="overflow-x-auto pb-2">
-          <!-- JSで描画 -->
-        </div>
-
-        <div id="trendLegendContainer" class="flex flex-wrap items-center gap-3 pt-1 border-t border-slate-100 dark:border-slate-800 text-xs">
-          <!-- JSで凡例描画 -->
-        </div>
+        <div id="trendChartContainer" class="overflow-x-auto pb-2"></div>
+        <div id="trendLegendContainer" class="flex flex-wrap items-center gap-3 pt-1 border-t border-slate-100 dark:border-slate-800 text-xs"></div>
       </div>
 
-      <!-- 科目別学習バランス（円グラフ・今日/今週切替）＆ 学習履歴（1日のみ表示・前後日ナビ） -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- 科目別学習バランス円グラフ -->
         <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -304,12 +290,9 @@
             </div>
           </div>
 
-          <div id="balancePieContainer" class="space-y-4">
-            <!-- JSで円グラフ＆内訳描画 -->
-          </div>
+          <div id="balancePieContainer" class="space-y-4"></div>
         </div>
 
-        <!-- 学習履歴（1日のみ表示・1日前/1日後ボタン付き） -->
         <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -327,16 +310,13 @@
             </div>
           </div>
 
-          <div id="historyDayContainer" class="space-y-2.5">
-            <!-- JSで1日分の履歴描画 -->
-          </div>
+          <div id="historyDayContainer" class="space-y-2.5"></div>
         </div>
       </div>
     </section>
 
     <!-- 3. 目標ページ -->
     <section id="tab-goals" class="tab-panel hidden space-y-6">
-      <!-- 今週の目標（毎週月曜4:00リセット＆設定後は変更不可・円グラフ表示） -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -346,26 +326,20 @@
           <span id="goalLockBadge" class="px-3 py-1 rounded-full text-xs font-bold"></span>
         </div>
 
-        <div id="currentWeekGoalContent" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <!-- JSで円グラフと目標設定フォーム/達成状況を描画 -->
-        </div>
+        <div id="currentWeekGoalContent" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center"></div>
       </div>
 
-      <!-- 過去の週間目標（円グラフを下に積み上げて表示） -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
         <div>
           <h2 class="text-base sm:text-lg font-bold">過去の週間目標</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400">これまでの週間目標と達成率の円グラフ一覧</p>
         </div>
-        <div id="pastGoalsList" class="space-y-3">
-          <!-- JSで過去の目標円グラフを下に積み上げ描画 -->
-        </div>
+        <div id="pastGoalsList" class="space-y-3"></div>
       </div>
     </section>
 
     <!-- 4. 科目設定ページ -->
     <section id="tab-subjects" class="tab-panel hidden space-y-6">
-      <!-- 新規科目追加 -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
         <div>
           <h2 class="text-base sm:text-lg font-bold">新しい科目を追加</h2>
@@ -385,27 +359,22 @@
               <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">カラー選択（20色）:</span>
               <span id="newSubjectSelectedColorLabel" class="inline-flex items-center gap-1.5 text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800"></span>
             </div>
-            <div id="newSubjectPalette" class="flex flex-wrap gap-2">
-              <!-- JSで20色スウォッチを描画 -->
-            </div>
+            <div id="newSubjectPalette" class="flex flex-wrap gap-2"></div>
           </div>
         </form>
       </div>
 
-      <!-- 登録済み科目一覧（2列表示） -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-base sm:text-lg font-bold">登録済みの科目と教材</h2>
           <span id="subjectCountLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
         </div>
-        <div id="subjectsGrid" class="grid grid-cols-2 gap-3 sm:gap-4">
-          <!-- JSで2列カード描画 -->
-        </div>
+        <div id="subjectsGrid" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
       </div>
     </section>
   </main>
 
-  <!-- 全画面集中タイマーオーバーレイ（基本ページのライト／ダークに連動・名言はランダム表示のみ・メモなし） -->
+  <!-- 全画面集中タイマーオーバーレイ -->
   <div id="fullscreenTimerOverlay" class="fixed inset-0 z-50 hidden flex-col justify-between p-5 sm:p-10 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
     <div class="max-w-4xl w-full mx-auto flex items-center justify-between gap-3">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs sm:text-sm font-bold">
@@ -419,7 +388,6 @@
       </button>
     </div>
 
-    <!-- 中央：タイマー＆名言 -->
     <div class="max-w-3xl w-full mx-auto text-center space-y-8 my-auto">
       <div id="fsTimerDisplay" class="text-6xl sm:text-8xl font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white">
         00:00:00
@@ -501,9 +469,7 @@
         <button type="button" id="closeSyncModalBtn" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">閉じる</button>
       </div>
 
-      <div id="syncAccountInfo" class="rounded-xl bg-slate-100 dark:bg-slate-800 p-3 text-xs space-y-1">
-        <!-- JSで現在状態を描画 -->
-      </div>
+      <div id="syncAccountInfo" class="rounded-xl bg-slate-100 dark:bg-slate-800 p-3 text-xs space-y-1"></div>
 
       <form id="authForm" class="space-y-3">
         <div>
@@ -538,7 +504,7 @@
   <!-- トースト通知 -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Firebase クラウド同期モジュール（設定がある場合のみ有効化・フォールバックあり） -->
+  <!-- Firebase クラウド同期モジュール -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
@@ -578,6 +544,7 @@
     window.CloudSync = {
       isAvailable: false,
       user: null,
+      lastError: "",
       async login(email, password) {
         if (!this.isAvailable || !auth) {
           return window.FallbackAccount.login(email, password);
@@ -590,7 +557,7 @@
           return window.FallbackAccount.register(email, password);
         }
         const cred = await createUserWithEmailAndPassword(auth, email, password);
-        await this.saveNow();
+        await this.saveNow(true);
         return cred.user;
       },
       async logout() {
@@ -599,14 +566,28 @@
         }
         await signOut(auth);
       },
-      async saveNow() {
-        if (!this.isAvailable || !db || !currentUser) return;
-        const ref = doc(db, "artifacts", appId, "users", currentUser.uid, "appState", "main");
-        const payload = window.getSerializableState();
-        await setDoc(ref, {
-          ...payload,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
+      async saveNow(notify = false) {
+        if (!this.isAvailable || !db || !currentUser || currentUser.isAnonymous) return false;
+        try {
+          const ref = doc(db, "artifacts", appId, "users", currentUser.uid, "appState", "main");
+          const payload = window.getSerializableState();
+          await setDoc(ref, {
+            ...payload,
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          this.lastError = "";
+          if (notify && typeof window.showToast === "function") {
+            window.showToast("クラウドへ保存しました", "success");
+          }
+          return true;
+        } catch (err) {
+          this.lastError = err?.message || "保存エラー";
+          console.error("Firestore save error:", err);
+          if (typeof window.showToast === "function") {
+            window.showToast(`同期保存エラー: ${this.lastError}`, "error");
+          }
+          return false;
+        }
       }
     };
 
@@ -615,7 +596,7 @@
         unsubscribeDoc();
         unsubscribeDoc = null;
       }
-      if (!user || !db) return;
+      if (!user || !db || user.isAnonymous) return;
       const ref = doc(db, "artifacts", appId, "users", user.uid, "appState", "main");
       unsubscribeDoc = onSnapshot(
         ref,
@@ -625,7 +606,11 @@
           }
         },
         (err) => {
+          window.CloudSync.lastError = err?.message || "受信エラー";
           console.error("Firestore sync error:", err);
+          if (typeof window.showToast === "function") {
+            window.showToast(`同期受信エラー: ${window.CloudSync.lastError}`, "error");
+          }
         }
       );
     }
@@ -640,27 +625,35 @@
             db = getFirestore(app);
             window.CloudSync.isAvailable = true;
 
-            if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-              await signInWithCustomToken(auth, __initial_auth_token);
-            } else {
-              await signInAnonymously(auth);
-            }
-
             onAuthStateChanged(auth, async (user) => {
               currentUser = user;
               window.CloudSync.user = user;
               window.updateSyncUI();
               if (user && !user.isAnonymous) {
-                const ref = doc(db, "artifacts", appId, "users", user.uid, "appState", "main");
-                const snap = await getDoc(ref);
-                if (snap.exists()) {
-                  window.applyRemoteState(snap.data());
-                } else {
-                  await window.CloudSync.saveNow();
+                try {
+                  const ref = doc(db, "artifacts", appId, "users", user.uid, "appState", "main");
+                  const snap = await getDoc(ref);
+                  if (snap.exists()) {
+                    window.applyRemoteState(snap.data());
+                  } else {
+                    await window.CloudSync.saveNow(false);
+                  }
+                  subscribeUserState(user);
+                } catch (err) {
+                  window.CloudSync.lastError = err?.message || "読み込みエラー";
+                  console.error("Firestore initial fetch error:", err);
+                  if (typeof window.showToast === "function") {
+                    window.showToast(`同期読込エラー: ${window.CloudSync.lastError}`, "error");
+                  }
                 }
-                subscribeUserState(user);
               }
             });
+
+            if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+              await signInWithCustomToken(auth, __initial_auth_token);
+            } else if (!auth.currentUser) {
+              await signInAnonymously(auth);
+            }
           }
         }
       } catch (e) {
@@ -673,7 +666,6 @@
 
   <!-- メインアプリケーションロジック -->
   <script>
-    // 20色パレット定義
     const COLOR_PALETTE_20 = [
       { name: 'インディゴ', hex: '#4f46e5' },
       { name: 'ロイヤルブルー', hex: '#2563eb' },
@@ -697,7 +689,6 @@
       { name: 'オリーブ', hex: '#4d7c0f' }
     ];
 
-    // 名言リスト（やる気の出るメッセージ＆偉人の名言）
     const MOTIVATIONAL_QUOTES = [
       { text: '努力は裏切らない。ただし、やり方を間違えない努力に限る。', author: '今日の集中メッセージ' },
       { text: '千里の道も一歩から。今日の15分が明日の自信になる。', author: '老子（意訳）' },
@@ -711,7 +702,6 @@
       { text: '集中した1時間は、漫然とした3時間に勝る。', author: '学習の鉄則' }
     ];
 
-    // 日付ヘルパー（ローカルタイム基準）
     function pad2(n) {
       return String(n).padStart(2, '0');
     }
@@ -757,10 +747,9 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 毎週月曜 04:00 基準の週キーを計算
     function getGoalWeekKey(now = new Date()) {
       const shifted = new Date(now.getTime() - 4 * 60 * 60 * 1000);
-      const day = shifted.getDay(); // 0:日, 1:月 ...
+      const day = shifted.getDay();
       const diffToMonday = (day + 6) % 7;
       const monday = new Date(shifted.getFullYear(), shifted.getMonth(), shifted.getDate() - diffToMonday);
       return formatDateKey(monday);
@@ -776,20 +765,17 @@
       };
     }
 
-    // 目標達成率に応じたグラフ色（0-20%緑, 21-40%青, 41-60%紫, 61-80%ピンク, 81-100%赤）
     function getGoalProgressColor(percent) {
       const p = Math.max(0, Math.min(100, percent));
-      if (p <= 20) return '#16a34a'; // 緑
-      if (p <= 40) return '#2563eb'; // 青
-      if (p <= 60) return '#9333ea'; // 紫
-      if (p <= 80) return '#ec4899'; // ピンク
-      return '#dc2626'; // 赤
+      if (p <= 20) return '#16a34a';
+      if (p <= 40) return '#2563eb';
+      if (p <= 60) return '#9333ea';
+      if (p <= 80) return '#ec4899';
+      return '#dc2626';
     }
 
-    // サンプル初期データ生成
     function createInitialState() {
       const todayKey = formatDateKey(new Date());
-
       const subjects = [
         { id: 'sub-eng', name: '英語', color: '#2563eb', materials: [] },
         { id: 'sub-math', name: '数学', color: '#9333ea', materials: [] },
@@ -812,10 +798,8 @@
       };
     }
 
-    // アプリ状態
     let state = createInitialState();
 
-    // タイマー状態（バックグラウンド・画面オフでも経過時間が狂わないよう開始タイムスタンプで管理）
     const timer = {
       running: false,
       baseElapsedSeconds: 0,
@@ -827,7 +811,6 @@
       isFullscreen: false
     };
 
-    // 現在の経過秒数を実時刻ベースで計算・同期
     function syncElapsedSeconds(nowMs = Date.now()) {
       if (timer.running && timer.startedAtMs !== null) {
         const deltaSec = Math.max(0, Math.floor((nowMs - timer.startedAtMs) / 1000));
@@ -838,7 +821,6 @@
       return timer.elapsedSeconds;
     }
 
-    // 画面スリープ防止（対応ブラウザ向け Wake Lock）
     async function requestWakeLock() {
       try {
         if ('wakeLock' in navigator && document.visibilityState === 'visible') {
@@ -848,9 +830,7 @@
             timer.wakeLock = null;
           });
         }
-      } catch (e) {
-        // 端末やブラウザ設定で拒否されてもタイマー自体は実時刻で継続する
-      }
+      } catch (e) {}
     }
 
     async function releaseWakeLock() {
@@ -864,8 +844,7 @@
       }
     }
 
-    // トースト通知
-    function showToast(message, type = 'info') {
+    window.showToast = function (message, type = 'info') {
       const container = document.getElementById('toastContainer');
       if (!container) return;
       const el = document.createElement('div');
@@ -880,10 +859,9 @@
       setTimeout(() => {
         el.style.opacity = '0';
         setTimeout(() => el.remove(), 250);
-      }, 2600);
-    }
+      }, 3200);
+    };
 
-    // テーマ適用（基本ページ＆全画面タイマー連動）
     function applyTheme() {
       const root = document.documentElement;
       if (state.theme === 'dark') {
@@ -897,24 +875,23 @@
       }
     }
 
-    // ログインアカウント（フォールバック）
     window.FallbackAccount = {
       async login(email) {
         state.account = { email, syncedAt: new Date().toISOString() };
         window.updateSyncUI();
-        showToast(`${email} でログインしました`, 'success');
+        window.showToast(`${email} でログインしました`, 'success');
         return state.account;
       },
       async register(email) {
         state.account = { email, syncedAt: new Date().toISOString() };
         window.updateSyncUI();
-        showToast(`${email} で新規登録し同期を有効化しました`, 'success');
+        window.showToast(`${email} で新規登録し同期を有効化しました`, 'success');
         return state.account;
       },
       async logout() {
         state.account = null;
         window.updateSyncUI();
-        showToast('ログアウトしました', 'info');
+        window.showToast('ログアウトしました', 'info');
       }
     };
 
@@ -999,23 +976,23 @@
         ? window.CloudSync.user.email
         : null;
       const activeEmail = cloudUser || (state.account && state.account.email) || null;
+      const errText = window.CloudSync && window.CloudSync.lastError ? window.CloudSync.lastError : '';
 
       if (dot) {
-        dot.className = `w-2 h-2 rounded-full ${activeEmail ? 'bg-emerald-500' : 'bg-slate-400'}`;
+        dot.className = `w-2 h-2 rounded-full ${errText ? 'bg-rose-500' : (activeEmail ? 'bg-emerald-500' : 'bg-slate-400')}`;
       }
       if (label) {
         label.textContent = activeEmail ? `同期中 (${activeEmail})` : 'ログイン / 同期';
       }
       if (info) {
         if (activeEmail) {
-          info.innerHTML = `<div class="font-bold text-emerald-700 dark:text-emerald-400">同期アカウント: ${escapeHTML(activeEmail)}</div><div class="text-slate-500 dark:text-slate-400">スマホ・PC間で学習データを共有できます</div>`;
+          info.innerHTML = `<div class="font-bold text-emerald-700 dark:text-emerald-400">同期アカウント: ${escapeHTML(activeEmail)}</div><div class="text-slate-500 dark:text-slate-400">スマホ・PC間で学習データを共有できます</div>${errText ? `<div class="text-rose-600 dark:text-rose-400 font-bold pt-1">エラー: ${escapeHTML(errText)}</div>` : ''}`;
         } else {
-          info.innerHTML = `<div class="font-bold">未ログイン（ローカルセッション中）</div><div class="text-slate-500 dark:text-slate-400">ログインすると複数端末でデータを同期できます</div>`;
+          info.innerHTML = `<div class="font-bold">未ログイン（ローカルセッション中）</div><div class="text-slate-500 dark:text-slate-400">ログインすると複数端末でデータを同期できます</div>${errText ? `<div class="text-rose-600 dark:text-rose-400 font-bold pt-1">エラー: ${escapeHTML(errText)}</div>` : ''}`;
         }
       }
     };
 
-    // 科目取得ヘルパー
     function getSubjectById(subjectId) {
       return state.subjects.find((s) => s.id === subjectId) || {
         id: subjectId || 'unknown',
@@ -1025,7 +1002,6 @@
       };
     }
 
-    // 今週（月曜4:00基準）の学習分数を計算
     function getCurrentWeekStudiedMinutes(now = new Date()) {
       const currentWeekKey = getGoalWeekKey(now);
       const { startKey, endKey } = getWeekDateRange(currentWeekKey);
@@ -1034,7 +1010,6 @@
         .reduce((sum, l) => sum + (Number(l.minutes) || 0), 0);
     }
 
-    // 過去の週間目標の実績分数を同期
     function syncPastGoalsAchievedMinutes() {
       const currentWeekKey = getGoalWeekKey(new Date());
       Object.keys(state.weeklyGoals).forEach((wk) => {
@@ -1049,7 +1024,6 @@
       });
     }
 
-    // 全ページ共通サマリーバー描画（横1列4列・黒文字）
     function renderSummaryBar() {
       const container = document.getElementById('summaryBar');
       if (!container) return;
@@ -1080,7 +1054,6 @@
       `).join('');
     }
 
-    // 科目＆教材セレクト更新
     function populateSubjectMaterialSelects() {
       const subjectSelects = [
         document.getElementById('timerSubjectSelect'),
@@ -1141,7 +1114,6 @@
       if (fsMat) fsMat.textContent = matName;
     }
 
-    // タイマー表示更新
     function updateTimerDisplays() {
       const formatted = formatSecondsToHMS(timer.elapsedSeconds);
       const mainDisp = document.getElementById('timerDisplay');
@@ -1177,7 +1149,6 @@
       }
     }
 
-    // 全画面タイマー開閉（名言はランダム表示・基本ページのライト／ダークに連動）
     function openFullscreenTimer() {
       const overlay = document.getElementById('fullscreenTimerOverlay');
       if (!overlay) return;
@@ -1267,10 +1238,9 @@
       closeFullscreenTimer();
       renderAll();
       triggerCloudSave();
-      showToast(`${formatMinutesToHM(mins)} の学習を記録しました！`, 'success');
+      window.showToast(`${formatMinutesToHM(mins)} の学習を記録しました！`, 'success');
     }
 
-    // SVG 扇形パス生成（中心50,50 半径42）
     function createPieSlicePath(cx, cy, r, startAngleDeg, endAngleDeg) {
       const sweep = endAngleDeg - startAngleDeg;
       if (sweep >= 359.99) {
@@ -1285,35 +1255,6 @@
       return `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
     }
 
-    // SVG ドーナツグラフのリング扇形パス生成（中心50,50 外径42 内径25）
-    function createDonutSlicePath(cx, cy, outerR, innerR, startAngleDeg, endAngleDeg) {
-      const sweep = Math.max(0, Math.min(359.99, endAngleDeg - startAngleDeg));
-      if (sweep <= 0) return '';
-      const toRad = (deg) => ((deg - 90) * Math.PI) / 180;
-      const rad1 = toRad(startAngleDeg);
-      const rad2 = toRad(startAngleDeg + sweep);
-
-      const ox1 = cx + outerR * Math.cos(rad1);
-      const oy1 = cy + outerR * Math.sin(rad1);
-      const ox2 = cx + outerR * Math.cos(rad2);
-      const oy2 = cy + outerR * Math.sin(rad2);
-
-      const ix2 = cx + innerR * Math.cos(rad2);
-      const iy2 = cy + innerR * Math.sin(rad2);
-      const ix1 = cx + innerR * Math.cos(rad1);
-      const iy1 = cy + innerR * Math.sin(rad1);
-
-      const largeArc = sweep > 180 ? 1 : 0;
-      return [
-        `M ${ox1.toFixed(2)} ${oy1.toFixed(2)}`,
-        `A ${outerR} ${outerR} 0 ${largeArc} 1 ${ox2.toFixed(2)} ${oy2.toFixed(2)}`,
-        `L ${ix2.toFixed(2)} ${iy2.toFixed(2)}`,
-        `A ${innerR} ${innerR} 0 ${largeArc} 0 ${ix1.toFixed(2)} ${iy1.toFixed(2)}`,
-        'Z'
-      ].join(' ');
-    }
-
-    // 学習時間の推移グラフ描画（日別 / 週別 / 月別・棒グラフの上に何時間何分を表示）
     function renderTrendChart() {
       const container = document.getElementById('trendChartContainer');
       const legend = document.getElementById('trendLegendContainer');
@@ -1417,7 +1358,6 @@
       `).join('');
     }
 
-    // 科目別学習バランス円グラフ（今日 / 今週）
     function renderBalancePieChart() {
       const container = document.getElementById('balancePieContainer');
       if (!container) return;
@@ -1501,7 +1441,6 @@
       `;
     }
 
-    // 学習履歴（1日のみ表示・1日前/1日後ボタン付き）
     function renderHistoryDaySection() {
       const dateInput = document.getElementById('historyDayInput');
       const container = document.getElementById('historyDayContainer');
@@ -1550,7 +1489,6 @@
       `;
     }
 
-    // 目標ページ描画（今週は設定後ロック・円グラフ表示／過去の目標は円グラフを下に積み上げ）
     function renderGoalsSection() {
       syncPastGoalsAchievedMinutes();
 
@@ -1644,7 +1582,7 @@
               const m = Math.max(0, Math.min(59, Number(document.getElementById('goalMinutesInput')?.value) || 0));
               const totalTarget = h * 60 + m;
               if (totalTarget <= 0) {
-                showToast('1分以上の目標時間を入力してください', 'error');
+                window.showToast('1分以上の目標時間を入力してください', 'error');
                 return;
               }
               state.weeklyGoals[weekKey] = {
@@ -1655,7 +1593,7 @@
               };
               renderAll();
               triggerCloudSave();
-              showToast('今週の目標を設定しました！', 'success');
+              window.showToast('今週の目標を設定しました！', 'success');
             });
           }
         }
@@ -1664,7 +1602,6 @@
       renderPastGoalsList(weekKey);
     }
 
-    // 過去の週間目標を円グラフ付きで下に積み上げ描画
     function renderPastGoalsList(currentWeekKey) {
       const listEl = document.getElementById('pastGoalsList');
       if (!listEl) return;
@@ -1715,7 +1652,6 @@
       }).join('');
     }
 
-    // 新規科目追加の20色パレット描画
     function renderNewSubjectPalette() {
       const paletteEl = document.getElementById('newSubjectPalette');
       const labelEl = document.getElementById('newSubjectSelectedColorLabel');
@@ -1743,7 +1679,6 @@
       }).join('');
     }
 
-    // 科目設定一覧描画（2列・科目名変更・20色候補「色」ボタン・教材管理）
     function renderSubjectsSection() {
       renderNewSubjectPalette();
 
@@ -1762,7 +1697,6 @@
         return `
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-5 shadow-sm flex flex-col justify-between gap-3.5">
             <div class="space-y-3">
-              <!-- 科目カラー＆科目名変更 -->
               <div class="flex items-start gap-2">
                 <span class="w-4 h-4 rounded-full mt-2.5 shrink-0" style="background-color:${sub.color}"></span>
                 <div class="flex-1 min-w-0">
@@ -1777,7 +1711,6 @@
                 </div>
               </div>
 
-              <!-- 「色」ボタン（押すと20色候補が表示される） -->
               <div>
                 <div class="flex items-center justify-between gap-2">
                   <button
@@ -1820,7 +1753,6 @@
                 ` : ''}
               </div>
 
-              <!-- 教材一覧 -->
               <div class="space-y-1.5 pt-1 border-t border-slate-100 dark:border-slate-800">
                 <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">教材</div>
                 ${materials.length > 0 ? `
@@ -1851,7 +1783,6 @@
               </div>
             </div>
 
-            <!-- 教材追加フォーム -->
             <form data-add-mat-subject-id="${escapeHTML(sub.id)}" class="add-material-form flex items-center gap-1.5 pt-1">
               <input
                 type="text"
@@ -1870,7 +1801,6 @@
       }).join('');
     }
 
-    // タブ切替
     function switchTab(tabName) {
       state.activeTab = tabName;
       document.querySelectorAll('.tab-panel').forEach((panel) => {
@@ -1887,14 +1817,13 @@
       renderAll();
     }
 
-    function triggerCloudSave() {
+    function triggerCloudSave(notify = false) {
       saveStateToStorage();
       if (window.CloudSync && window.CloudSync.isAvailable && window.CloudSync.user && !window.CloudSync.user.isAnonymous) {
-        window.CloudSync.saveNow().catch((e) => console.error(e));
+        window.CloudSync.saveNow(notify).catch((e) => console.error(e));
       }
     }
 
-    // 全体描画
     function renderAll() {
       renderSummaryBar();
       populateSubjectMaterialSelects();
@@ -1907,7 +1836,6 @@
       window.updateSyncUI();
     }
 
-    // 記録編集モーダル操作
     function openEditLogModal(logId) {
       const log = state.logs.find((l) => l.id === logId);
       if (!log) return;
@@ -1934,28 +1862,23 @@
       modal.classList.remove('flex');
     }
 
-    // イベント登録
     function bindEvents() {
-      // タブ切替
       document.querySelectorAll('.nav-tab').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // テーマ切替
       document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         applyTheme();
         triggerCloudSave();
       });
 
-      // タイマー科目変更時の教材同期
       document.getElementById('timerSubjectSelect')?.addEventListener('change', () => {
         syncMaterialSelect('timerSubjectSelect', 'timerMaterialSelect');
         updateTimerSubjectIndicator();
       });
       document.getElementById('timerMaterialSelect')?.addEventListener('change', updateTimerSubjectIndicator);
 
-      // タイマー操作（スタート時に自動で全画面表示）
       document.getElementById('timerStartPauseBtn')?.addEventListener('click', () => {
         if (timer.running) {
           pauseTimer();
@@ -1967,7 +1890,6 @@
       document.getElementById('timerFinishSaveBtn')?.addEventListener('click', finishAndSaveTimer);
       document.getElementById('timerResetBtn')?.addEventListener('click', resetTimer);
 
-      // 全画面タイマー内ボタン
       document.getElementById('exitFullscreenTimerBtn')?.addEventListener('click', closeFullscreenTimer);
       document.getElementById('fsStartPauseBtn')?.addEventListener('click', () => {
         if (timer.running) pauseTimer();
@@ -1975,7 +1897,6 @@
       });
       document.getElementById('fsFinishSaveBtn')?.addEventListener('click', finishAndSaveTimer);
 
-      // 手動記録フォーム（科目連動＆時間＆分）
       document.getElementById('manualSubjectSelect')?.addEventListener('change', () => {
         syncMaterialSelect('manualSubjectSelect', 'manualMaterialSelect');
       });
@@ -1990,11 +1911,11 @@
         const totalMinutes = hours * 60 + minutes;
 
         if (!subjectId) {
-          showToast('科目を選択してください', 'error');
+          window.showToast('科目を選択してください', 'error');
           return;
         }
         if (totalMinutes <= 0) {
-          showToast('1分以上の学習時間を入力してください', 'error');
+          window.showToast('1分以上の学習時間を入力してください', 'error');
           return;
         }
 
@@ -2009,10 +1930,9 @@
         state.historyDay = date;
         renderAll();
         triggerCloudSave();
-        showToast(`${formatMinutesToHM(totalMinutes)} を追加しました`, 'success');
+        window.showToast(`${formatMinutesToHM(totalMinutes)} を追加しました`, 'success');
       });
 
-      // レポート：推移グラフ粒度切替
       document.querySelectorAll('.granularity-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.trendGranularity = btn.dataset.granularity;
@@ -2020,7 +1940,6 @@
         });
       });
 
-      // レポート：科目別バランス円グラフ期間切替
       document.querySelectorAll('.balance-range-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.balanceRange = btn.dataset.balanceRange;
@@ -2028,7 +1947,6 @@
         });
       });
 
-      // レポート：1日単位の学習履歴ナビ
       document.getElementById('prevHistoryDayBtn')?.addEventListener('click', () => {
         state.historyDay = shiftDateKey(state.historyDay, -1);
         renderHistoryDaySection();
@@ -2044,7 +1962,6 @@
         }
       });
 
-      // 履歴の編集ボタン委譲
       document.getElementById('historyDayContainer')?.addEventListener('click', (e) => {
         const btn = e.target.closest('.edit-log-btn');
         if (btn && btn.dataset.editLogId) {
@@ -2052,7 +1969,6 @@
         }
       });
 
-      // 編集モーダル
       document.getElementById('closeEditModalBtn')?.addEventListener('click', closeEditLogModal);
       document.getElementById('editSubjectSelect')?.addEventListener('change', () => {
         syncMaterialSelect('editSubjectSelect', 'editMaterialSelect');
@@ -2067,7 +1983,7 @@
         const minutes = Math.max(0, Math.min(59, Number(document.getElementById('editMinutesInput')?.value) || 0));
         const totalMinutes = hours * 60 + minutes;
         if (totalMinutes <= 0) {
-          showToast('1分以上の時間を入力してください', 'error');
+          window.showToast('1分以上の時間を入力してください', 'error');
           return;
         }
 
@@ -2083,7 +1999,7 @@
         closeEditLogModal();
         renderAll();
         triggerCloudSave();
-        showToast('記録を更新しました', 'success');
+        window.showToast('記録を更新しました', 'success');
       });
 
       document.getElementById('deleteEditLogBtn')?.addEventListener('click', () => {
@@ -2092,10 +2008,9 @@
         closeEditLogModal();
         renderAll();
         triggerCloudSave();
-        showToast('記録を削除しました', 'info');
+        window.showToast('記録を削除しました', 'info');
       });
 
-      // 新規科目パレット選択
       document.getElementById('newSubjectPalette')?.addEventListener('click', (e) => {
         const btn = e.target.closest('.new-color-btn');
         if (btn && btn.dataset.newColor) {
@@ -2104,7 +2019,6 @@
         }
       });
 
-      // 新規科目追加
       document.getElementById('addSubjectForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const input = document.getElementById('newSubjectNameInput');
@@ -2121,10 +2035,9 @@
         input.value = '';
         renderAll();
         triggerCloudSave();
-        showToast(`科目「${name}」を追加しました`, 'success');
+        window.showToast(`科目「${name}」を追加しました`, 'success');
       });
 
-      // 登録済み科目一覧のイベント委譲（色ボタン・20色選択・削除・教材削除）
       document.getElementById('subjectsGrid')?.addEventListener('click', (e) => {
         const toggleBtn = e.target.closest('.toggle-color-btn');
         if (toggleBtn) {
@@ -2149,7 +2062,7 @@
             state.expandedColorSubjectIds = state.expandedColorSubjectIds.filter((id) => id !== subId);
             renderAll();
             triggerCloudSave();
-            showToast(`${sub.name} の色を変更しました`, 'success');
+            window.showToast(`${sub.name} の色を変更しました`, 'success');
           }
           return;
         }
@@ -2160,7 +2073,7 @@
           state.subjects = state.subjects.filter((s) => s.id !== subId);
           renderAll();
           triggerCloudSave();
-          showToast('科目を削除しました', 'info');
+          window.showToast('科目を削除しました', 'info');
           return;
         }
 
@@ -2177,7 +2090,6 @@
         }
       });
 
-      // 科目名変更（change時）
       document.getElementById('subjectsGrid')?.addEventListener('change', (e) => {
         const input = e.target.closest('.subject-rename-input');
         if (input) {
@@ -2188,7 +2100,7 @@
             sub.name = nextName;
             renderAll();
             triggerCloudSave();
-            showToast('科目名を更新しました', 'success');
+            window.showToast('科目名を更新しました', 'success');
           } else if (sub) {
             input.value = sub.name;
           }
@@ -2212,7 +2124,7 @@
               });
               renderAll();
               triggerCloudSave();
-              showToast(`教材名を「${nextMatName}」に変更しました`, 'success');
+              window.showToast(`教材名を「${nextMatName}」に変更しました`, 'success');
             } else {
               matInput.value = oldMatName;
             }
@@ -2220,7 +2132,6 @@
         }
       });
 
-      // 教材追加フォーム
       document.getElementById('subjectsGrid')?.addEventListener('submit', (e) => {
         const form = e.target.closest('.add-material-form');
         if (!form) return;
@@ -2237,11 +2148,10 @@
           input.value = '';
           renderAll();
           triggerCloudSave();
-          showToast(`教材「${matName}」を追加しました`, 'success');
+          window.showToast(`教材「${matName}」を追加しました`, 'success');
         }
       });
 
-      // ログイン＆同期モーダル
       const syncModal = document.getElementById('syncModal');
       document.getElementById('openSyncModalBtn')?.addEventListener('click', () => {
         window.updateSyncUI();
@@ -2263,7 +2173,7 @@
           syncModal?.classList.add('hidden');
           syncModal?.classList.remove('flex');
         } catch (err) {
-          showToast(`ログインに失敗しました: ${err.message || ''}`, 'error');
+          window.showToast(`ログインに失敗しました: ${err.message || ''}`, 'error');
         }
       });
 
@@ -2271,7 +2181,7 @@
         const email = document.getElementById('authEmailInput')?.value.trim();
         const password = document.getElementById('authPasswordInput')?.value || '';
         if (!email || password.length < 6) {
-          showToast('メールアドレスと6文字以上のパスワードを入力してください', 'error');
+          window.showToast('メールアドレスと6文字以上のパスワードを入力してください', 'error');
           return;
         }
         try {
@@ -2279,14 +2189,18 @@
           syncModal?.classList.add('hidden');
           syncModal?.classList.remove('flex');
         } catch (err) {
-          showToast(`新規登録に失敗しました: ${err.message || ''}`, 'error');
+          window.showToast(`新規登録に失敗しました: ${err.message || ''}`, 'error');
         }
       });
 
       document.getElementById('manualSyncNowBtn')?.addEventListener('click', async () => {
-        await triggerCloudSave();
+        saveStateToStorage();
+        if (window.CloudSync && window.CloudSync.isAvailable && window.CloudSync.user && !window.CloudSync.user.isAnonymous) {
+          await window.CloudSync.saveNow(true);
+        } else {
+          window.showToast('ログイン状態を確認してください', 'info');
+        }
         window.updateSyncUI();
-        showToast('同期処理を実行しました', 'success');
       });
 
       document.getElementById('logoutBtn')?.addEventListener('click', async () => {
@@ -2295,7 +2209,6 @@
         syncModal?.classList.remove('flex');
       });
 
-      // スマホを閉じた／画面に復帰したときに実時刻から経過時間を即座に再計算
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           syncElapsedSeconds(Date.now());
@@ -2318,7 +2231,6 @@
       });
     }
 
-    // 初期化
     window.addEventListener('DOMContentLoaded', () => {
       loadStateFromStorage();
       const manualDateEl = document.getElementById('manualDateInput');
