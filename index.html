@@ -559,7 +559,16 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const appId = typeof __app_id !== "undefined" ? __app_id : "doryoku-wa-urikiranai";
-    const rawConfig = typeof __firebase_config !== "undefined" ? __firebase_config : null;
+    const defaultFirebaseConfig = {
+      apiKey: "AIzaSyA2aHFOQgzdAZWtoW34_HXVbZIIR-Ceofs",
+      authDomain: "study-77.firebaseapp.com",
+      projectId: "study-77",
+      storageBucket: "study-77.firebasestorage.app",
+      messagingSenderId: "576363176242",
+      appId: "1:576363176242:web:8fd8227156664b18aa772b",
+      measurementId: "G-F6HNCYH96V"
+    };
+    const rawConfig = typeof __firebase_config !== "undefined" ? __firebase_config : defaultFirebaseConfig;
 
     let auth = null;
     let db = null;
